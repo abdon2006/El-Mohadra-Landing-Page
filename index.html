@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="meta-theme-color" content="#0B1F44" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <title>المحاضرة — مابقتش مملة.. دي بقت معركة!</title>
+
+  <!-- Google Fonts: Arabic (Lalezar + Tajawal) & English (Bungee + Baloo 2) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&family=Baloo+2:wght@400;500;600;700&family=Bungee&display=swap" rel="stylesheet" />
+
+  <!-- Theme bootstrap: apply saved light mode before first paint -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mohadra-theme') === 'light') {
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: 'rgb(var(--c-navy) / <alpha-value>)',
+            card: 'rgb(var(--c-card) / <alpha-value>)',
+            deep: 'rgb(var(--c-deep) / <alpha-value>)',
+            accent: '#FF3B3B',
+            xp: '#2ECC71',
+          },
+          fontFamily: {
+            display: ['Lalezar', 'cursive'],
+            body: ['Tajawal', 'sans-serif'],
+          },
+          borderRadius: {
+            'card': '24px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Brand palette as theme tokens (dark default / light overrides) */
+    :root {
+      color-scheme: dark;
+      --c-navy: 11 31 68;
+      --c-card: 27 58 107;
+      --c-deep: 7 20 45;
+      --accent-red: #FF3B3B;
+      --accent-xp: #2ECC71;
+      --text-strong: #FFFFFF;
+      --shard-bg: url('assets/images/shards-dark.svg');
+      --shard-cta-bg: url('assets/images/shards-cta-dark.svg');
+      --card-border: rgba(255, 255, 255, 0.07);
+      --card-border-hover: rgba(255, 255, 255, 0.22);
+      --card-shadow: rgba(7, 20, 45, 0.85);
+      --boss-gradient: linear-gradient(145deg, #07142D 0%, #0B1F44 65%, #07142D 100%);
+      --boss-inset: inset 0 0 60px rgba(7, 20, 45, 0.9);
+      --icon-tile-bg: #07142D;
+      --icon-tile-border: rgba(255, 255, 255, 0.10);
+      --hero-stage-bg: #0D1728;
+    }
+
+    html.light {
+      color-scheme: light;
+      --c-navy: 248 246 242;   /* warm off-white base */
+      --c-card: 233 238 246;   /* soft navy-tinted card surface */
+      --c-deep: 240 236 229;   /* warm cream deep surface */
+      --text-strong: #0B1F44;
+      --shard-bg: url('assets/images/shards-light.svg');
+      --shard-cta-bg: url('assets/images/shards-cta-light.svg');
+      --card-border: rgba(11, 31, 68, 0.10);
+      --card-border-hover: rgba(11, 31, 68, 0.26);
+      --card-shadow: rgba(11, 31, 68, 0.16);
+      --boss-gradient: linear-gradient(145deg, #EFEAE1 0%, #E6ECF6 60%, #DCE5F2 100%);
+      --boss-inset: inset 0 0 60px rgba(255, 255, 255, 0.55);
+      --icon-tile-bg: #0B1F44;
+      --icon-tile-border: rgba(255, 255, 255, 0.12);
+    }
+
+    body {
+      background-color: rgb(var(--c-navy));
+      background-image: var(--shard-bg);
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-strong);
+      font-family: 'Tajawal', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Lalezar', cursive;
+      letter-spacing: 0.01em;
+    }
+
+    /* English typography: Bungee for display, Baloo 2 for body/labels */
+    .font-en {
+      font-family: 'Baloo 2', 'Tajawal', sans-serif;
+      letter-spacing: 0;
+    }
+    .font-en-display {
+      font-family: 'Bungee', 'Lalezar', cursive;
+      letter-spacing: 0.01em;
+    }
+
+    /* Diagonal shard / lightning-bolt texture (brand palette, low opacity) */
+    .bg-arena-grid {
+      background-color: rgb(var(--c-navy));
+      background-image: var(--shard-bg);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Stronger, higher-contrast shard layer for the final CTA only */
+    .bg-arena-grid.cta-mega {
+      background-image: var(--shard-cta-bg);
+    }
+
+    /* Light-mode semantic remaps (Tailwind's static white/slate utilities) */
+    html.light .text-white { color: #0B1F44; }
+    html.light .text-slate-100 { color: #1D2C46; }
+    html.light .text-slate-200 { color: #2A3A54; }
+    html.light .text-slate-300 { color: #46566E; }
+    html.light .text-slate-400 { color: #64748B; }
+    html.light .hover\:text-white:hover { color: #0B1F44; }
+    html.light .border-white\/5 { border-color: rgba(11, 31, 68, 0.06); }
+    html.light .border-white\/10 { border-color: rgba(11, 31, 68, 0.12); }
+    html.light .border-white\/15 { border-color: rgba(11, 31, 68, 0.18); }
+
+    /* Elements that always sit on accent/green or dark surfaces keep their contrast */
+    .keep-white { color: #FFFFFF !important; }
+    .keep-deep { color: #07142D !important; }
+    html.light .tier-top {
+      background-color: #07142D !important;
+      border-color: #FF3B3B;
+      box-shadow: 0 14px 34px -14px rgba(11, 31, 68, 0.35);
+    }
+    html.light .tier-top .text-white { color: #FFFFFF; }
+    html.light .tier-top .text-slate-300 { color: #CBD5E1; }
+
+    /* Inline icon tiles stay deep navy accents in both themes so their art stays crisp */
+    .icon-tile {
+      background-color: var(--icon-tile-bg) !important;
+      border-color: var(--icon-tile-border) !important;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .icon-tile img, .icon-tile svg {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .game-card:hover .icon-tile {
+      transform: translateY(-2px) rotate(-2deg);
+      box-shadow: 0 10px 22px -12px rgba(7, 20, 45, 0.6);
+    }
+    .game-card:hover .icon-tile img { transform: scale(1.07); }
+    .icon-tile-green { border-color: rgba(46, 204, 113, 0.55) !important; }
+
+    /* Theme toggle button */
+    .theme-toggle {
+      background-color: #07142D;
+      border: 1px solid #1B3A6B;
+      color: #FFFFFF;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background-color 0.35s ease, color 0.35s ease;
+    }
+    html.light .theme-toggle {
+      background-color: #FFFDF9;
+      border-color: rgba(11, 31, 68, 0.18);
+      color: #0B1F44;
+    }
+    .theme-toggle:hover {
+      border-color: rgba(255, 59, 59, 0.65);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -10px rgba(255, 59, 59, 0.5);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid #FF3B3B;
+      outline-offset: 3px;
+    }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    html.light .theme-toggle .icon-sun { display: none; }
+    html.light .theme-toggle .icon-moon { display: block; }
+
+    /* Hero character stage */
+    .hero-stage {
+      background-color: var(--hero-stage-bg) !important;
+      background-image: radial-gradient(circle at 50% 38%, rgba(27, 58, 107, 0.6), transparent 62%);
+    }
+    .hero-stage::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 26%;
+      background: linear-gradient(to top, rgba(7, 20, 45, 0.55), transparent);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Character portraits & tier badges */
+    .char-frame {
+      background-color: #0D1728 !important;
+      overflow: hidden;
+    }
+    .char-portrait {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .game-card:hover .char-portrait { transform: scale(1.07); }
+    .tier-card .tier-badge {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .tier-card:hover .tier-badge {
+      transform: translateY(-3px) scale(1.06);
+      filter: drop-shadow(0 8px 12px rgba(7, 20, 45, 0.35));
+    }
+
+    /* Boss Raid monster stage */
+    .boss-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+    }
+    .boss-aura {
+      position: absolute;
+      inset: 6% 4%;
+      background: radial-gradient(circle at 50% 46%, rgba(255, 59, 59, 0.42), rgba(255, 59, 59, 0.10) 46%, transparent 72%);
+      filter: blur(8px);
+      pointer-events: none;
+      animation: bossAura 3.4s ease-in-out infinite;
+    }
+    @keyframes bossAura {
+      0%, 100% { opacity: 0.55; transform: scale(0.94); }
+      50% { opacity: 0.95; transform: scale(1.05); }
+    }
+    @keyframes bossFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .boss-float { animation: bossFloat 5.2s ease-in-out infinite; }
+
+    /* Final CTA: largest visual moment */
+    .cta-mega {
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-mega::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 62% 56% at 50% 52%, rgba(255, 59, 59, 0.22), transparent 72%);
+    }
+    html.light .cta-mega::before {
+      background: radial-gradient(ellipse 62% 56% at 50% 52%, rgba(255, 59, 59, 0.10), transparent 72%);
+    }
+    .cta-mega > * { position: relative; z-index: 1; }
+    .cta-mega .reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(0.97);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cta-mega .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .cta-mega .reveal h2,
+    .cta-mega .reveal p,
+    .cta-mega .reveal .cta-pulse-wrap {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cta-mega .reveal.visible h2 { opacity: 1; transform: none; transition-delay: 0.08s; }
+    .cta-mega .reveal.visible p { opacity: 1; transform: none; transition-delay: 0.22s; }
+    .cta-mega .reveal.visible .cta-pulse-wrap { opacity: 1; transform: none; transition-delay: 0.34s; }
+    .cta-pulse-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .cta-pulse-wrap::before,
+    .cta-pulse-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      border: 2px solid rgba(255, 59, 59, 0.55);
+      pointer-events: none;
+      animation: ctaRing 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .cta-pulse-wrap::after { animation-delay: 1.4s; }
+    @keyframes ctaRing {
+      0% { transform: scale(1); opacity: 0.75; }
+      70%, 100% { transform: scale(1.16, 1.32); opacity: 0; }
+    }
+    .cta-mega .btn-cta {
+      box-shadow: 0 18px 45px -10px rgba(255, 59, 59, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    /* XP bar shine + reduced motion */
+    @keyframes xpShine {
+      0% { transform: translateX(-120%); }
+      45%, 100% { transform: translateX(120%); }
+    }
+    .xp-bar-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.5) 50%, transparent 80%);
+      transform: translateX(-120%);
+      animation: xpShine 2.8s ease-in-out 1.5s infinite;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .cta-mega .reveal, .cta-mega .reveal * { transition-duration: 0.01ms !important; }
+    }
+
+    /* CTA Lift & Tactile Gaming Button */
+    .btn-cta {
+      background-color: #FF3B3B;
+      color: #FFFFFF;
+      font-family: 'Lalezar', cursive;
+      border-bottom: 4px solid #B91C1C;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px -6px rgba(255, 59, 59, 0.55);
+      filter: brightness(1.06);
+    }
+    .btn-cta:active {
+      transform: translateY(1px);
+      border-bottom-width: 2px;
+    }
+
+    /* Card Hover Elevation */
+    .game-card {
+      background-color: rgb(var(--c-card));
+      border: 2px solid var(--card-border);
+      border-radius: 24px;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.35s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--card-border-hover);
+      box-shadow: 0 18px 36px -14px var(--card-shadow);
+    }
+
+    /* Boss Raid Dramatic Rim Glow */
+    .boss-card {
+      background: var(--boss-gradient);
+      border: 2px solid rgba(255, 59, 59, 0.5);
+      border-radius: 24px;
+      box-shadow: 0 0 48px -12px rgba(255, 59, 59, 0.35), var(--boss-inset);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating animation for Hero Character */
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .hero-float {
+      animation: heroFloat 4.2s ease-in-out infinite;
+    }
+
+    /* Subtle pulse for Boss eyes */
+    @keyframes eyeGlow {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 0.45; }
+    }
+    .boss-eye-pulse {
+      animation: eyeGlow 2.4s ease-in-out infinite;
+    }
+
+    /* XP Progress Bar Animation */
+    .xp-bar-fill {
+      width: 0%;
+      transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .xp-bar-fill.loaded {
+      width: 81.6%;
+    }
+  </style>
+</head>
+<body class="bg-navy text-white antialiased selection:bg-accent selection:text-white">
+
+  <!-- Reusable Toast / Message Box (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+    <div class="bg-deep border-2 border-xp text-white px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+      <svg class="w-6 h-6 text-xp shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      <span id="toast-text" class="font-medium text-sm sm:text-base">تجهيز رابط التحميل.. استعد للمعركة!</span>
+    </div>
+  </div>
+
+  <!-- 1. NAVBAR -->
+  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-card/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Right side (RTL start): App Logo + App Name -->
+      <a href="#top" class="flex items-center gap-2 sm:gap-3 group focus:outline-none shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-card group-hover:border-accent/60 transition-colors shadow-sm shrink-0">
+          <!-- Real app logo asset -->
+          <img src="assets/images/logo.svg" alt="شعار تطبيق المحاضرة" width="44" height="44" class="w-full h-full object-cover" />
+        </div>
+        <span class="font-display text-2xl sm:text-3xl text-white tracking-wide">المحاضرة</span>
+      </a>
+
+      <!-- Left side (RTL end): Theme toggle + Small CTA Button -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="theme-toggle" type="button" class="theme-toggle w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center cursor-pointer shrink-0" aria-label="تبديل الوضع الفاتح والداكن" aria-pressed="false" title="تبديل الوضع الفاتح والداكن">
+          <svg class="icon-sun w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" onclick="showDownloadToast()" class="btn-cta px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-base sm:text-lg cursor-pointer whitespace-nowrap">
+          حمّل التطبيق
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO SECTION -->
+    <section class="relative bg-arena-grid py-16 sm:py-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Right Column (RTL first): Headline, Copy, Primary CTA -->
+          <div class="lg:col-span-6 text-right reveal">
+            <div class="inline-flex items-center gap-2 bg-card border border-white/10 rounded-full px-4 py-1.5 mb-6">
+              <span class="w-2.5 h-2.5 rounded-full bg-xp"></span>
+              <span class="text-sm font-medium text-slate-200">أول أرينا جامعية في مصر</span>
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.12] text-white mb-6">
+              المحاضرة مابقتش مملة..<br />
+              دي بقت <span class="text-accent inline-block relative">معركة!
+                <svg class="absolute -bottom-2 right-0 w-full h-3 text-accent" viewBox="0 0 180 12" fill="none">
+                  <path d="M2 9 C45 2, 135 2, 178 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-xl mb-10 font-medium font-en">
+              هنا محدش بيسألك على الغياب.. الكل بيسأل عن ليفلك كام! ادخل ضد صحابك، جاوب أسرع، واخطف الـ XP.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              <button type="button" onclick="showDownloadToast()" class="btn-cta px-10 py-4 rounded-2xl text-2xl w-full sm:w-auto text-center cursor-pointer">
+                حمّل التطبيق دلوقتي
+              </button>
+              <div class="flex items-center gap-3 text-slate-300 text-sm font-medium">
+                <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-card border border-white/10 text-xp">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                  </svg>
+                </div>
+                <span class="font-en">مجاني على iOS و Android<br />ادخل الجيم في 10 ثواني</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left Column (RTL second): Dominant Flat-Vector Gaming Hero Character inside #1B3A6B card -->
+          <div class="lg:col-span-6 reveal" style="transition-delay: 120ms;">
+            <div class="game-card p-6 sm:p-8 relative max-w-lg mx-auto">
+              <!-- Top floating rank pill -->
+              <div class="flex items-center justify-between mb-4">
+                <span class="bg-deep border border-white/10 text-slate-200 text-xs font-bold px-3.5 py-1.5 rounded-full">
+                  بطل الساحة • موسم 2026
+                </span>
+                <span class="flex items-center gap-1.5 text-xp text-sm font-bold">
+                  <span class="w-2 h-2 rounded-full bg-xp"></span>
+                  أونلاين الآن
+                </span>
+              </div>
+
+              <!-- Real Character Hero: Zain -->
+              <div class="hero-stage relative rounded-2xl border border-white/5 overflow-hidden">
+                <img src="assets/images/characters/zain.webp" alt="زين — بطل الساحة" width="1024" height="1024" class="relative z-10 w-full h-auto block hero-float select-none" draggable="false" />
+              </div>
+
+              <!-- Integrated Level & XP Progress Bar -->
+              <div class="mt-6 bg-deep rounded-2xl p-4 border border-white/10">
+                <div class="flex items-center justify-between mb-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-xp text-deep keep-deep font-display text-xl flex items-center justify-center shadow-sm">
+                      14
+                    </span>
+                    <span class="font-display text-xl text-white">المستوى 14</span>
+                  </div>
+                  <span class="text-sm font-bold text-slate-300 font-en" dir="ltr">2,450 / 3,000 XP</span>
+                </div>
+                <div class="w-full h-4 bg-navy rounded-full overflow-hidden border border-white/10 p-0.5">
+                  <div id="hero-xp-bar" class="xp-bar-fill h-full bg-xp rounded-full relative"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEM SECTION -->
+    <section class="py-20 sm:py-24 bg-deep/40 border-y border-card/50">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <h2 class="font-display text-4xl sm:text-5xl text-white mb-4">
+            ليه المحاضرة العادية بتنوّم؟
+          </h2>
+          <p class="text-slate-300 text-lg font-medium">
+            إحنا مش بنخترع العجلة.. إحنا بس قررنا نصلح أكتر ساعتين مملين في يومك.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div class="game-card p-8 reveal">
+            <div class="icon-tile w-16 h-16 rounded-2xl bg-deep border border-white/10 flex items-center justify-center mb-6">
+              <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="34" r="22" fill="#1B3A6B" stroke="#FFFFFF" stroke-width="4"/>
+                <path d="M32 20 V34 L42 40" stroke="#FF3B3B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24 8 H40" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl text-white mb-3">
+              ساعة ونص vs 60 ثانية
+            </h3>
+            <p class="text-slate-300 leading-relaxed font-medium">
+              بدل ما تقعد تحسب فاضل كام دقيقة وتروح تنام في المدرج.. هنا كل جولة 60 ثانية نار، أسرع إجابة بتكسب وبتحط عليك!
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="game-card p-8 reveal" style="transition-delay: 100ms;">
+            <div class="icon-tile w-16 h-16 rounded-2xl bg-deep border border-white/10 flex items-center justify-center mb-6">
+              <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                <rect x="14" y="10" width="36" height="44" rx="6" fill="#1B3A6B" stroke="#FFFFFF" stroke-width="4"/>
+                <path d="M22 24 H42 M22 34 H36" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M36 40 L48 52 M48 40 L36 52" stroke="#FF3B3B" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl text-white mb-3">
+              ورقة الغياب vs رانكك
+            </h3>
+            <p class="text-slate-300 leading-relaxed font-medium">
+              محدش بيحب ورقة الغياب ولا بيهتم مين مضى لمين.. في "المحاضرة" اللي بيتكلم عنك هو ترتيبك في الليدربورد قدام الدفعة كلها.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="game-card p-8 reveal" style="transition-delay: 200ms;">
+            <div class="icon-tile w-16 h-16 rounded-2xl bg-deep border border-white/10 flex items-center justify-center mb-6">
+              <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                <circle cx="22" cy="24" r="9" fill="#1B3A6B" stroke="#FFFFFF" stroke-width="4"/>
+                <circle cx="42" cy="24" r="9" fill="#1B3A6B" stroke="#FFFFFF" stroke-width="4"/>
+                <path d="M10 50 C10 40, 34 40, 34 50" fill="#1B3A6B" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                <path d="M30 50 C30 40, 54 40, 54 50" fill="#2ECC71" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                <path d="M32 10 L28 20 H36 L32 30" stroke="#FF3B3B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl text-white mb-3">
+              مذاكرة لوحدك vs تحدي لايف
+            </h3>
+            <p class="text-slate-300 leading-relaxed font-medium">
+              بلاش شغل الكآبة ليلة الفاينال والملازم المترميّة.. افتح روم، ابعت الكود لصحابك، واعرف مين فعلاً بيفهم ومين بيهبد.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS SECTION (RTL Order: Step 1 rightmost -> Step 4 leftmost) -->
+    <section class="py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <h2 class="font-display text-4xl sm:text-5xl text-white mb-4">
+            بتلعب إزاي؟
+          </h2>
+          <p class="text-slate-300 text-lg font-medium">
+            4 خطوات بس وتبقى جاهز تكسر الدفعة.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+          <!-- Step 1 (Rightmost in RTL) -->
+          <div class="game-card p-7 text-center relative reveal">
+            <div class="w-10 h-10 rounded-full bg-accent text-white keep-white font-display text-xl flex items-center justify-center absolute -top-4 right-6 border-4 border-navy">
+              1
+            </div>
+            <div class="icon-tile w-20 h-20 mx-auto rounded-2xl bg-deep border border-white/10 flex items-center justify-center mb-5 mt-2">
+              <img src="assets/images/book.webp" alt="" width="56" height="56" class="w-14 h-14 object-contain" aria-hidden="true" />
+            </div>
+            <h3 class="font-display text-2xl text-white mb-2">اختر المادة</h3>
+            <p class="text-slate-300 text-sm font-medium leading-relaxed">
+              حدد مادتك أو الكورس اللي عايز تصفّي فيه حساباتك.
+            </p>
+            <!-- Dashed RTL Arrow pointing left (desktop only) -->
+            <div class="hidden lg:block absolute top-1/2 -left-6 -translate-y-1/2 z-10 text-slate-400">
+              <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
+                <path d="M24 14 H6 M12 8 L6 14 L12 20" stroke="#FF3B3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="game-card p-7 text-center relative reveal" style="transition-delay: 80ms;">
+            <div class="w-10 h-10 rounded-full bg-accent text-white keep-white font-display text-xl flex items-center justify-center absolute -top-4 right-6 border-4 border-navy">
+              2
+            </div>
+            <div class="icon-tile w-20 h-20 mx-auto rounded-2xl bg-deep border border-white/10 flex items-center justify-center mb-5 mt-2">
+              <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                <path d="M36 8 L14 36 H30 L24 56 L50 28 H34 L36 8 Z" fill="#FF3B3B" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl text-white mb-2">ادخل المعركة</h3>
+            <p class="text-slate-300 text-sm font-medium leading-relaxed">
+              نافس صاحبك أو خصم عشوائي من نفس تخصصك لايف.
+            </p>
+            <div class="hidden lg:block absolute top-1/2 -left-6 -translate-y-1/2 z-10">
+              <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
+                <path d="M24 14 H6 M12 8 L6 14 L12 20" stroke="#FF3B3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="game-card p-7 text-center relative reveal" style="transition-delay: 160ms;">
+            <div class="w-10 h-10 rounded-full bg-accent text-white keep-white font-display text-xl flex items-center justify-center absolute -top-4 right-6 border-4 border-navy">
+              3
+            </div>
+            <div class="icon-tile w-20 h-20 mx-auto rounded-2xl bg-deep border border-white/10 flex items-center justify-center mb-5 mt-2">
+              <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="34" r="19" fill="#1B3A6B" stroke="#FFFFFF" stroke-width="4"/>
+                <path d="M25 10 H39 M32 10 V15" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                <path d="M32 34 L32 22 M32 34 L40 38" stroke="#FF3B3B" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl text-white mb-2">جاوب تحت الضغط</h3>
+            <p class="text-slate-300 text-sm font-medium leading-relaxed">
+              العداد بيجري.. كل ما تجاوب أسرع كل ما تضرب بوينتس أكتر.
+            </p>
+            <div class="hidden lg:block absolute top-1/2 -left-6 -translate-y-1/2 z-10">
+              <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
+                <path d="M24 14 H6 M12 8 L6 14 L12 20" stroke="#2ECC71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Step 4 (Leftmost in RTL) -->
+          <div class="game-card p-7 text-center relative border-xp/40 reveal" style="transition-delay: 240ms;">
+            <div class="w-10 h-10 rounded-full bg-xp text-deep keep-deep font-display text-xl flex items-center justify-center absolute -top-4 right-6 border-4 border-navy">
+              4
+            </div>
+            <div class="icon-tile icon-tile-green w-20 h-20 mx-auto rounded-2xl bg-deep border border-xp/40 flex items-center justify-center mb-5 mt-2">
+              <img src="assets/images/coin.webp" alt="" width="60" height="60" class="w-[60px] h-[60px] object-contain" aria-hidden="true" />
+            </div>
+            <h3 class="font-display text-2xl text-white mb-2">اجمع XP وكوينز</h3>
+            <p class="text-slate-300 text-sm font-medium leading-relaxed">
+              اعلى في الليفل، افتح شخصيات جديدة، واستعرض برانكك.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROGRESSION SHOWCASE SECTION -->
+    <section class="py-20 sm:py-24 bg-deep/40 border-t border-card/50">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <!-- 5A: Tier Ladder (RTL Right-to-Left from Lowest to Highest) -->
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <h2 class="font-display text-4xl sm:text-5xl text-white mb-4">
+            سلّم المجد.. من مستجد لوحش
+          </h2>
+          <p class="text-slate-300 text-lg font-medium">
+            6 رانكات قدامك.. ابدأ من اليمين وشوف هتقدر توصل لفين.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 mb-24 reveal">
+          <!-- Rank 1: مبتدئ -->
+          <div class="game-card tier-card p-5 text-center flex flex-col items-center justify-center">
+            <svg class="tier-badge w-12 h-12 mb-3" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="tier1Grad" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#243B5E"/><stop offset="1" stop-color="#0B1F44"/>
+                </linearGradient>
+              </defs>
+              <path d="M32 4 L55 16 V33 C55 46.5 44 55.5 32 60 C20 55.5 9 46.5 9 33 V16 L32 4 Z" fill="url(#tier1Grad)" stroke="#94A3B8" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M32 9.5 L50 18.8 V32.8 C50 43 41.2 50.6 32 54.8 C22.8 50.6 14 43 14 32.8 V18.8 L32 9.5 Z" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1.4"/>
+              <path d="M32 6.5 L52 17 V23.5 C44 18.8 36 16.5 32 16.5 C28 16.5 20 18.8 12 23.5 V17 Z" fill="#FFFFFF" fill-opacity="0.10"/>
+              <circle cx="32" cy="33" r="7.5" fill="#0B1F44" stroke="#94A3B8" stroke-width="2.4"/>
+              <circle cx="32" cy="33" r="2.6" fill="#CBD5E1"/>
+            </svg>
+            <span class="font-display text-xl text-slate-200">مبتدئ</span>
+            <span class="text-xs text-slate-400 font-bold mt-1 font-en" dir="ltr">LVL 1+</span>
+          </div>
+
+          <!-- Rank 2: متمرن -->
+          <div class="game-card tier-card p-5 text-center flex flex-col items-center justify-center">
+            <svg class="tier-badge w-[52px] h-[52px] mb-3" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="tier2Grad" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#2C4468"/><stop offset="1" stop-color="#0B1F44"/>
+                </linearGradient>
+              </defs>
+              <path d="M32 4 L55 16 V33 C55 46.5 44 55.5 32 60 C20 55.5 9 46.5 9 33 V16 L32 4 Z" fill="url(#tier2Grad)" stroke="#CBD5E1" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M32 9.5 L50 18.8 V32.8 C50 43 41.2 50.6 32 54.8 C22.8 50.6 14 43 14 32.8 V18.8 L32 9.5 Z" stroke="#CBD5E1" stroke-opacity="0.38" stroke-width="1.4"/>
+              <path d="M32 6.5 L52 17 V23.5 C44 18.8 36 16.5 32 16.5 C28 16.5 20 18.8 12 23.5 V17 Z" fill="#FFFFFF" fill-opacity="0.10"/>
+              <path d="M23.5 34.5 L32 26 L40.5 34.5" stroke="#E2E8F0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M25 42.5 H39" stroke="#CBD5E1" stroke-opacity="0.6" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <span class="font-display text-xl text-slate-100">متمرن</span>
+            <span class="text-xs text-slate-400 font-bold mt-1 font-en" dir="ltr">LVL 5+</span>
+          </div>
+
+          <!-- Rank 3: محترف -->
+          <div class="game-card tier-card p-5 text-center flex flex-col items-center justify-center">
+            <svg class="tier-badge w-14 h-14 mb-3" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="tier3Grad" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#244A80"/><stop offset="1" stop-color="#0D254A"/>
+                </linearGradient>
+              </defs>
+              <path d="M32 4 L55 16 V33 C55 46.5 44 55.5 32 60 C20 55.5 9 46.5 9 33 V16 L32 4 Z" fill="url(#tier3Grad)" stroke="#F8F6F2" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M32 9.5 L50 18.8 V32.8 C50 43 41.2 50.6 32 54.8 C22.8 50.6 14 43 14 32.8 V18.8 L32 9.5 Z" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.4"/>
+              <path d="M32 6.5 L52 17 V23.5 C44 18.8 36 16.5 32 16.5 C28 16.5 20 18.8 12 23.5 V17 Z" fill="#FFFFFF" fill-opacity="0.12"/>
+              <path d="M23 35 L32 26 L41 35" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M25.5 42.5 L32 36 L38.5 42.5" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="font-display text-xl text-white">محترف</span>
+            <span class="text-xs text-slate-300 font-bold mt-1 font-en" dir="ltr">LVL 10+</span>
+          </div>
+
+          <!-- Rank 4: خبير -->
+          <div class="game-card tier-card p-5 text-center flex flex-col items-center justify-center border-xp/40">
+            <svg class="tier-badge w-14 h-14 mb-3" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="tier4Grad" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1B4A44"/><stop offset="1" stop-color="#07142D"/>
+                </linearGradient>
+              </defs>
+              <path d="M32 4 L55 16 V33 C55 46.5 44 55.5 32 60 C20 55.5 9 46.5 9 33 V16 L32 4 Z" fill="url(#tier4Grad)" stroke="#2ECC71" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M32 9.5 L50 18.8 V32.8 C50 43 41.2 50.6 32 54.8 C22.8 50.6 14 43 14 32.8 V18.8 L32 9.5 Z" stroke="#2ECC71" stroke-opacity="0.4" stroke-width="1.4"/>
+              <path d="M32 6.5 L52 17 V23.5 C44 18.8 36 16.5 32 16.5 C28 16.5 20 18.8 12 23.5 V17 Z" fill="#FFFFFF" fill-opacity="0.10"/>
+              <path d="M32 19.5 L35.9 27.8 L45 29 L38.3 35.5 L39.9 44.5 L32 40.3 L24.1 44.5 L25.7 35.5 L19 29 L28.1 27.8 Z" fill="#2ECC71" stroke="#0B1F44" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M32 25 L34.2 30 L39.6 30.8 L35.6 34.6 L36.5 40 L32 37.2 L27.5 40 L28.4 34.6 L24.4 30.8 L29.8 30 Z" fill="#FFFFFF" fill-opacity="0.28"/>
+            </svg>
+            <span class="font-display text-xl text-xp">خبير</span>
+            <span class="text-xs text-slate-300 font-bold mt-1 font-en" dir="ltr">LVL 20+</span>
+          </div>
+
+          <!-- Rank 5: أسطورة -->
+          <div class="game-card tier-card p-5 text-center flex flex-col items-center justify-center border-accent/40">
+            <svg class="tier-badge w-16 h-16 mb-2" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="tier5Grad" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#263A63"/><stop offset="1" stop-color="#07142D"/>
+                </linearGradient>
+              </defs>
+              <path d="M32 4 L55 16 V33 C55 46.5 44 55.5 32 60 C20 55.5 9 46.5 9 33 V16 L32 4 Z" fill="url(#tier5Grad)" stroke="#FF3B3B" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M32 9.5 L50 18.8 V32.8 C50 43 41.2 50.6 32 54.8 C22.8 50.6 14 43 14 32.8 V18.8 L32 9.5 Z" stroke="#FF3B3B" stroke-opacity="0.38" stroke-width="1.4"/>
+              <path d="M32 6.5 L52 17 V23.5 C44 18.8 36 16.5 32 16.5 C28 16.5 20 18.8 12 23.5 V17 Z" fill="#FFFFFF" fill-opacity="0.10"/>
+              <path d="M35.5 16.5 L22.5 34 H31.2 L27.8 47.5 L41.5 29.5 H32.7 Z" fill="#FF3B3B" stroke="#07142D" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M31.5 21 L27 28.5" stroke="#FFD1D1" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="font-display text-xl text-white">أسطورة</span>
+            <span class="text-xs text-slate-300 font-bold mt-1 font-en" dir="ltr">LVL 35+</span>
+          </div>
+
+          <!-- Rank 6: قاهر (Highest Tier) -->
+          <div class="game-card tier-card tier-top p-5 text-center flex flex-col items-center justify-center border-accent bg-deep shadow-lg">
+            <svg class="tier-badge w-16 h-16 mb-2" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="tier6Grad" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1B3A6B"/><stop offset="1" stop-color="#07142D"/>
+                </linearGradient>
+                <linearGradient id="tier6Crown" x1="32" y1="22" x2="32" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#E2E8F0"/>
+                </linearGradient>
+              </defs>
+              <path d="M32 4 L55 16 V33 C55 46.5 44 55.5 32 60 C20 55.5 9 46.5 9 33 V16 L32 4 Z" fill="url(#tier6Grad)" stroke="#FF3B3B" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M32 9.5 L50 18.8 V32.8 C50 43 41.2 50.6 32 54.8 C22.8 50.6 14 43 14 32.8 V18.8 L32 9.5 Z" stroke="#FF3B3B" stroke-opacity="0.42" stroke-width="1.4"/>
+              <path d="M32 6.5 L52 17 V23.5 C44 18.8 36 16.5 32 16.5 C28 16.5 20 18.8 12 23.5 V17 Z" fill="#FFFFFF" fill-opacity="0.12"/>
+              <path d="M19 39 L23 23 L32 31 L41 23 L45 39 Z" fill="url(#tier6Crown)" stroke="#07142D" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="32" cy="43.5" r="3.2" fill="#FF3B3B" stroke="#07142D" stroke-width="1.2"/>
+              <circle cx="31.1" cy="42.6" r="0.9" fill="#FFFFFF" fill-opacity="0.75"/>
+            </svg>
+            <span class="font-display text-2xl text-accent">قاهر</span>
+            <span class="text-xs text-white font-bold mt-1 font-en" dir="ltr">TOP 1%</span>
+          </div>
+        </div>
+
+        <!-- 5B: Unlockable Characters Gallery (Unified Roster Style) -->
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <h3 class="font-display text-3xl sm:text-4xl text-white mb-3">
+            اختار شخصيتك في الساحة
+          </h3>
+          <p class="text-slate-300 font-medium">
+            افتح شخصيات جديدة كل ما تعلى في الليفل وتكسب معارك أكتر.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Character 1: الدحيح -->
+          <div class="game-card p-6 flex items-center gap-5 reveal">
+            <div class="w-24 h-24 rounded-2xl char-frame border border-white/10 shrink-0">
+              <img src="assets/images/characters/zain.webp" alt="" width="96" height="96" loading="lazy" class="w-full h-full object-cover char-portrait" aria-hidden="true" />
+            </div>
+            <div>
+              <span class="inline-block bg-xp/20 text-xp text-xs font-bold px-2.5 py-1 rounded-full mb-2 font-en">متاح من LVL 1</span>
+              <h4 class="font-display text-2xl text-white">الدحيح</h4>
+              <p class="text-slate-300 text-sm">تركيز 100% ومبيغلطش في التعريفات.</p>
+            </div>
+          </div>
+
+          <!-- Character 2: الكينج -->
+          <div class="game-card p-6 flex items-center gap-5 reveal" style="transition-delay: 60ms;">
+            <div class="w-24 h-24 rounded-2xl char-frame border border-white/10 shrink-0">
+              <img src="assets/images/characters/ramy.webp" alt="" width="96" height="96" loading="lazy" class="w-full h-full object-cover char-portrait" aria-hidden="true" />
+            </div>
+            <div>
+              <span class="inline-block bg-navy text-slate-200 border border-white/15 text-xs font-bold px-2.5 py-1 rounded-full mb-2 font-en">يفتح عند LVL 5</span>
+              <h4 class="font-display text-2xl text-white">الكينج</h4>
+              <p class="text-slate-300 text-sm">دايماً رقم 1 في الليدربورد وبيغلس.</p>
+            </div>
+          </div>
+
+          <!-- Character 3: السهران -->
+          <div class="game-card p-6 flex items-center gap-5 reveal" style="transition-delay: 120ms;">
+            <div class="w-24 h-24 rounded-2xl char-frame border border-white/10 shrink-0">
+              <img src="assets/images/characters/lara.webp" alt="" width="96" height="96" loading="lazy" class="w-full h-full object-cover char-portrait" aria-hidden="true" />
+            </div>
+            <div>
+              <span class="inline-block bg-navy text-slate-200 border border-white/15 text-xs font-bold px-2.5 py-1 rounded-full mb-2 font-en">يفتح عند LVL 10</span>
+              <h4 class="font-display text-2xl text-white">السهران</h4>
+              <p class="text-slate-300 text-sm">صاحي بـ 4 كوبايات قهوة وجاهز للفاينال.</p>
+            </div>
+          </div>
+
+          <!-- Character 4: الصاروخ -->
+          <div class="game-card p-6 flex items-center gap-5 reveal" style="transition-delay: 180ms;">
+            <div class="w-24 h-24 rounded-2xl char-frame border border-white/10 shrink-0">
+              <img src="assets/images/characters/soul.webp" alt="" width="96" height="96" loading="lazy" class="w-full h-full object-cover char-portrait" aria-hidden="true" />
+            </div>
+            <div>
+              <span class="inline-block bg-navy text-slate-200 border border-white/15 text-xs font-bold px-2.5 py-1 rounded-full mb-2 font-en">يفتح عند LVL 15</span>
+              <h4 class="font-display text-2xl text-white">الصاروخ</h4>
+              <p class="text-slate-300 text-sm">بيجاوب السؤال قبل ما يقرأ الاختيارات.</p>
+            </div>
+          </div>
+
+          <!-- Character 5: الهادي -->
+          <div class="game-card p-6 flex items-center gap-5 reveal" style="transition-delay: 240ms;">
+            <div class="w-24 h-24 rounded-2xl char-frame border border-white/10 shrink-0">
+              <img src="assets/images/characters/malek.webp" alt="" width="96" height="96" loading="lazy" class="w-full h-full object-cover char-portrait" aria-hidden="true" />
+            </div>
+            <div>
+              <span class="inline-block bg-navy text-slate-200 border border-white/15 text-xs font-bold px-2.5 py-1 rounded-full mb-2 font-en">يفتح عند LVL 22</span>
+              <h4 class="font-display text-2xl text-white">الهادي</h4>
+              <p class="text-slate-300 text-sm">أعصاب تلاجة.. بيكسبك في آخر ثانية.</p>
+            </div>
+          </div>
+
+          <!-- Character 6: القناص -->
+          <div class="game-card p-6 flex items-center gap-5 reveal" style="transition-delay: 300ms;">
+            <div class="w-24 h-24 rounded-2xl char-frame border border-white/10 shrink-0">
+              <img src="assets/images/characters/titan.webp" alt="" width="96" height="96" loading="lazy" class="w-full h-full object-cover char-portrait" aria-hidden="true" />
+            </div>
+            <div>
+              <span class="inline-block bg-navy text-slate-200 border border-white/15 text-xs font-bold px-2.5 py-1 rounded-full mb-2 font-en">يفتح عند LVL 30</span>
+              <h4 class="font-display text-2xl text-white">القناص</h4>
+              <p class="text-slate-300 text-sm">بيصطاد أصعب سؤال في المنهج من أول طلقة.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. "BOSS RAID" TEASER SECTION (The ONLY Darker/Dramatic Contrast Section) -->
+    <section class="py-20 sm:py-28 bg-deep/90">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="boss-card p-8 sm:p-12 lg:p-16 reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+            <!-- Right Text -->
+            <div class="lg:col-span-7 text-right">
+              <div class="inline-flex items-center gap-2 bg-accent text-white keep-white font-display text-lg px-5 py-1.5 rounded-full mb-6 shadow-lg">
+                قريباً
+              </div>
+              <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-white mb-5 leading-tight">
+                طور الـ <span class="font-en-display text-[0.72em] align-middle">Boss Raid</span>.. <br class="hidden sm:block" />
+                <span class="text-accent">الامتحان المستحيل!</span>
+              </h2>
+              <p class="text-slate-300 text-lg sm:text-xl leading-relaxed mb-8 max-w-xl font-medium font-en">
+                جمع شلتك في فريق واحد.. وادخلوا تواجهوا "وحش الفاينال" في معركة تعاونية ملحمية. أسئلة تقيلة، وقت بيطير، وجوائز XP خرافية للي يصمد للنهاية.
+              </p>
+              <div class="inline-flex items-center gap-3 bg-navy/80 border border-accent/40 rounded-2xl px-5 py-3 text-slate-200 font-medium text-sm sm:text-base">
+                <svg class="w-5 h-5 text-accent shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <span>متاح قريباً في التحديث القادم لسكواد 4 لاعبين</span>
+              </div>
+            </div>
+
+            <!-- Left: Real Boss Monster Asset on a pulsing red aura -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="boss-stage w-full max-w-sm">
+                <div class="boss-aura" aria-hidden="true"></div>
+                <svg class="absolute inset-0 m-auto w-[86%] h-auto pointer-events-none" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+                  <circle cx="160" cy="160" r="138" stroke="#FF3B3B" stroke-width="2.5" stroke-dasharray="12 12" stroke-opacity="0.42"/>
+                  <circle cx="160" cy="160" r="112" stroke="#1B3A6B" stroke-width="1.5" stroke-opacity="0.55"/>
+                </svg>
+                <img src="assets/images/monster.webp" alt="وحش الفاينل Boss Raid" width="1024" height="1024" loading="lazy" class="relative z-10 w-full max-w-[300px] h-auto boss-float select-none" style="filter: drop-shadow(0 18px 26px rgba(7, 20, 45, 0.5));" draggable="false" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FINAL CTA SECTION -->
+    <section class="cta-mega py-28 sm:py-40 bg-arena-grid text-center">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 reveal">
+        <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl text-white mb-6 leading-[1.12]">
+          مستني إيه؟ المحاضرة بدأت وصحابك بيسبقوك!
+        </h2>
+        <p class="text-slate-300 text-lg sm:text-2xl mb-12 font-medium">
+          انزل دلوقتي وخلي اسمك في أول قايمة الدفعة.. مجاناً.
+        </p>
+        <span class="cta-pulse-wrap">
+          <button type="button" onclick="showDownloadToast()" class="btn-cta px-12 sm:px-16 py-5 sm:py-6 rounded-2xl text-3xl sm:text-4xl cursor-pointer shadow-2xl">
+            حمّل التطبيق دلوقتي
+          </button>
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="bg-deep border-t border-card/70 py-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <!-- Right (RTL Start): Logo + Copyright -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg overflow-hidden border border-card">
+          <img src="assets/images/logo.svg" alt="شعار المحاضرة" width="32" height="32" class="w-full h-full object-cover" />
+        </div>
+        <span class="text-slate-400 text-sm font-medium">© 2026 المحاضرة — جميع الحقوق محفوظة</span>
+      </div>
+
+      <!-- Center Links -->
+      <div class="flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#terms" onclick="event.preventDefault(); showSimpleToast('صفحة الشروط والأحكام قيد التجهيز.');" class="hover:text-white transition-colors">الشروط والأحكام</a>
+        <a href="#privacy" onclick="event.preventDefault(); showSimpleToast('صفحة سياسة الخصوصية قيد التجهيز.');" class="hover:text-white transition-colors">سياسة الخصوصية</a>
+      </div>
+
+      <!-- Left (RTL End): Social SVG Icons -->
+      <div class="flex items-center gap-3">
+        <a href="#instagram" aria-label="Instagram" onclick="event.preventDefault();" class="w-10 h-10 rounded-xl bg-navy border border-card flex items-center justify-center text-slate-300 hover:text-white hover:border-accent transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="#tiktok" aria-label="TikTok" onclick="event.preventDefault();" class="w-10 h-10 rounded-xl bg-navy border border-card flex items-center justify-center text-slate-300 hover:text-white hover:border-accent transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+          </svg>
+        </a>
+        <a href="#discord" aria-label="Discord" onclick="event.preventDefault();" class="w-10 h-10 rounded-xl bg-navy border border-card flex items-center justify-center text-slate-300 hover:text-white hover:border-accent transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vanilla JS: Scroll Reveal Animations, XP Bar Load, & Toast Feedback -->
+  <script>
+    // Trigger XP Bar Fill Animation on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const xpBar = document.getElementById('hero-xp-bar');
+        if (xpBar) xpBar.classList.add('loaded');
+      }, 300);
+
+      // Theme toggle (persisted in localStorage, applied pre-paint in <head>)
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const metaThemeColor = document.getElementById('meta-theme-color');
+      const syncThemeUi = () => {
+        const isLight = root.classList.contains('light');
+        if (themeToggle) themeToggle.setAttribute('aria-pressed', String(isLight));
+        if (metaThemeColor) metaThemeColor.setAttribute('content', isLight ? '#F8F6F2' : '#0B1F44');
+      };
+      syncThemeUi();
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const isLight = root.classList.toggle('light');
+          try { localStorage.setItem('mohadra-theme', isLight ? 'light' : 'dark'); } catch (e) {}
+          syncThemeUi();
+        });
+      }
+
+      // Intersection Observer for Scroll Reveal
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      reveals.forEach(el => observer.observe(el));
+    });
+
+    // Toast notification helper (no alert())
+    let toastTimer;
+    function showSimpleToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      if (!toast || !toastText) return;
+
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 3000);
+    }
+
+    function showDownloadToast() {
+      showSimpleToast('جاري تحويلك لمتجر التطبيقات.. استعد للمعركة!');
+    }
+  </script>
+</body>
+</html>
